@@ -1,0 +1,76 @@
+Fisiere din laborator sau github :
+    buffer.c
+    buffer.h
+    helpers.c/h
+    parson.c
+    parson.h
+
+fisierul request.c 
+compute_get_request construieste o cerere HTTP GET cu host, URL si cookie 
+
+compute_post_request construieste o cerere HTTP POST cu host, URL, content-type, corp si optional un cookie
+
+compute_delete_request construieste o cerere HTTP DELETE cu host, URL si cookie 
+
+compute_post_request_jwt construieste o cerere HTTP POST cu autentificare JWT (antet Authorization), content-type si corp
+
+compute_post_request_jwt_and_Own construieste o cerere HTTP POST cu antet Authorization si un cookie pentru uilizator
+
+compute_delete_request_jwt_and_Own construieste o cerere HTTP DELETE cu antet Authorization si cookie pentru utilizator
+
+compute_put_request construieste o cerere HTTP PUT cu host, URL, content-type, corp si cookie utilizator
+
+client.c 
+
+login_admin :citim datle de la tastatura si facem payload si dupa un post request
+
+add_user: citim de la tastaura facem payload bagam si cookie sa se stie 
+        daca suntem admini si facem post request
+
+get_users: citim comanda si facem get request (avem nev de cookie ul de admin)
+        si printam ce am primit 
+
+delete_users:citim comanda facem delete request (iar avem nev de cookie de admin)
+
+login: verificam daa suntem logati ca admin prin cookie citim de la tastatura ce trebuie
+    facem frumos un payload si dam post request
+
+logout_admin si logout: verificam sa fim autentificati si facem un get request cu 
+            cookieul
+
+get_acces: vedem sa fim logati(nu conteaza admin sau normal) prin cookie si face un 
+            get request tot cu cookie ul si ce primim de la server cautam jwt ul si il 
+            pastram
+
+get_movies: aici avem nev de jws si facem get request cu el
+        si dupa printam ce primim de la server da nu tot printam doar ce ne intereseaza
+        adica lista de filme 
+
+add_movie: citim de la tastaura tot ce ne trebuie facem cody si facem un post request cu 
+        jws ul
+
+get_movie: precum la get movies da acum avem un id ce il pasam si dupace facem get 
+        la server (to de jws avem nev) luam filmul de care avem nev din  ce primim 
+        de la server si afisam ce trebuie 
+
+delete_movie: facem delete request cu jws
+
+update_movie:put request cu un payload facut de noi si jws 
+
+get_collections:get request cu jws si printam ce ne trebuie din ce trimite serverul inapoi 
+
+get_collection: ca get collections da avem si un id pe care il pasam
+
+add_collection : dauga o colectie noua cu filme existente aici a trebuit sas fac un noe 
+    tip de post request ce primeste si jws si cookie 
+
+delete_collection : sterge o colectie existenta aici a trenuit sa fac un nu tip de 
+    delete cu jws si cookie 
+
+add_movie_to_collection : adauga un film existent intr-o colectie existenta
+    am folosit post cu jsw si cookie 
+
+delete_movie_from_collection : sterge un film dintr-o colectie
+    am folosit del cu jsw si cookie 
+
+logout : delogheaza utilizatorul curent.
